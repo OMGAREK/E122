@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<h1>Lista książek</h1>
+
+<form method="GET" action="/books">
+    <label>
+        Gatunek:
+        <input type="text" name="genre" value="<%= filters?.genre || '' %>">
+    </label>
+
+    <label>
+        Sortuj:
+        <select name="sort">
+            <option value="">Brak</option>
+            <option value="title">Tytuł A-Z</option>
+            <option value="year">Rok rosnąco</option>
+            <option value="year_desc">Rok malejąco</option>
+        </select>
+    </label>
+
+    <button type="submit">Zastosuj</button>
+    <a href="/books">Wyczyść</a>
+</form>
+
+<br>
+
+<% if (books.length === 0) { %>
+    <p>Brak książek w bazie.</p>
+<% } else { %>
+    <ul>
+        <% books.forEach(book => { %>
+            <li>
+                <strong><%= book.title %></strong>
+                — <%= book.author %>
+                (<%= book.year || '-' %>)
+                <br>
+
+                <a href="/books/<%= book._id %>">szczegóły</a> |
+                <a href="/books/edit/<%= book._id %>">edytuj</a>
+
+                <form method="POST"
+                      action="/books/delete/<%= book._id %>"
+                      style="display:inline;">
+                    <button type="submit"
+                            onclick="return confirm('Usunąć książkę?')">
+                        usuń
+                    </button>
+                </form>
+            </li>
+        <% }) %>
+    </ul>
+<% } %>
+
+<%- include('../partials/footer') %>
+

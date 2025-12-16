@@ -1,0 +1,4 @@
+Zainstaluj Docker Desktop na system Windows https://docs.docker.com/desktop/setup/install/windows-install
+
+Po otwarciu Docker Desktop kliknij w Containers poczym przejdź do terminalu Command Prompt i użyj tej komendy:
+docker run -d --name bookdb -p 27017:27017 -v bookdb_data:/data/db mongo:latest

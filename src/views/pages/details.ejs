@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+
+<h1><%= book.title %></h1>
+
+<p><strong>Autor:</strong> <%= book.author %></p>
+<p><strong>Gatunek:</strong> <%= book.genre || '-' %></p>
+<p><strong>Rok:</strong> <%= book.year || '-' %></p>
+
+<p><strong>Opis:</strong></p>
+<p><%= book.description || 'Brak opisu' %></p>
+
+<p>
+    <a href="/books/edit/<%= book._id %>">Edytuj</a> |
+    <a href="/books">Powrót</a>
+</p>
+
+<%- include('../partials/footer') %>

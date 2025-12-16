@@ -1,0 +1,34 @@
+<%- include('../partials/header') %>
+
+<h1>Edytuj książkę</h1>
+
+<% if (errors && errors.length > 0) { %>
+    <ul style="color:red;">
+        <% errors.forEach(e => { %>
+            <li><%= e.msg %></li>
+        <% }) %>
+    </ul>
+<% } %>
+
+<form method="POST" action="/books/edit/<%= book._id %>">
+    <label>Tytuł</label><br>
+    <input type="text" name="title" value="<%= book.title %>" required><br><br>
+
+    <label>Autor</label><br>
+    <input type="text" name="author" value="<%= book.author %>" required><br><br>
+
+    <label>Gatunek</label><br>
+    <input type="text" name="genre" value="<%= book.genre %>"><br><br>
+
+    <label>Rok</label><br>
+    <input type="number" name="year" value="<%= book.year %>"><br><br>
+
+    <label>Opis</label><br>
+    <textarea name="description"><%= book.description %></textarea><br><br>
+
+    <button type="submit">Zapisz</button>
+    <a href="/books">Anuluj</a>
+</form>
+
+<%- include('../partials/footer') %>
+

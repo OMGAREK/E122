@@ -1,0 +1,19 @@
+{
+  "name": "BookCollectionApp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "Arkadiusz Wiejak",
+  "license": "MIT",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "mongodb": "^7.0.0",
+    "mysql": "^2.18.1"
+  }
+}
